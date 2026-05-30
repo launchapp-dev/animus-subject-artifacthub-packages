@@ -1,0 +1,44 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-artifacthub-packages"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Artifact Hub packages subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-artifacthub-packages"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "artifacthub.package/list",
+  "artifacthub.package/get",
+  "artifacthub.package/schema",
+  "health/check",
+]
+subject_kinds = ["artifacthub.package"]
+
+[[env]]
+key = "ARTIFACTHUB_API_URL"
+description = "Optional Artifact Hub API base URL. Defaults to https://artifacthub.io/api/v1."
+required = false
+
+[[env]]
+key = "ARTIFACTHUB_QUERY"
+description = "Optional Artifact Hub search query."
+required = false
+
+[[env]]
+key = "ARTIFACTHUB_KIND"
+description = "Optional package kind filter, such as helm, container, kyverno, or a numeric Artifact Hub kind."
+required = false
+
+[[env]]
+key = "ARTIFACTHUB_LIMIT"
+description = "Optional maximum package count from 1 to 100. Defaults to 50."
+required = false
